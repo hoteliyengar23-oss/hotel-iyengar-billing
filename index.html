@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#b45309"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.png" type="image/png">
+<title>Hotel Iyengar’s Billing</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#1f1a14;--mu:#6b6054;--ac:#b45309;--ac2:#fde9cf;--bd:#e5ddd0;--bad:#b91c1c;--onac:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120e;--card:#201b15;--tx:#f3ece2;--mu:#a99d8e;--ac:#f59e0b;--ac2:#3a2f1e;--bd:#3a3228;--bad:#ef4444;--onac:#1b1305;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15120e;--card:#201b15;--tx:#f3ece2;--mu:#a99d8e;--ac:#f59e0b;--ac2:#3a2f1e;--bd:#3a3228;--bad:#ef4444;--onac:#1b1305;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+#top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:9}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px}header .b{padding:6px 10px;font-size:14px;white-space:nowrap}#bk{display:flex;gap:6px;flex-shrink:0}header b{font-size:15px}.brand{display:flex;align-items:center;gap:8px;min-width:0}.brand img{width:36px;height:36px;object-fit:contain;border-radius:7px;background:#fff}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 8px 8px}
+nav button{border:0;background:none;color:var(--mu);padding:9px 14px;border-radius:9px;font-weight:600;white-space:nowrap}
+nav button.on{background:var(--ac);color:var(--onac)}
+main{padding:12px;max-width:1100px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+h3,h4{margin:.2em 0 .5em}
+.g2{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;align-items:start}@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.p{padding:10px 6px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;min-height:70px}
+.p:active{background:var(--ac2)}
+button,input,select,textarea{font:inherit;color:var(--tx)}
+input,select,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px;max-width:100%}
+.b{background:var(--ac);color:var(--onac);border:0;border-radius:10px;padding:11px 16px;font-weight:600}
+.b.b2{background:var(--ac2);color:var(--tx)}.b.bd{background:var(--bad);color:#fff}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:left}.r{text-align:right}
+.wrap{overflow-x:auto}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between;margin:6px 0}
+small{color:var(--mu)}@media(min-width:761px){.bR{position:sticky;top:calc(env(safe-area-inset-top,0px) + 112px);max-height:calc(100vh - 124px);overflow:auto}}
+#warn{background:var(--bad);color:#fff;padding:8px 14px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30}
+#modal,#pm{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:20;padding:12px}
+#mp{font:12px/1.3 monospace;white-space:pre;overflow:auto;max-height:65vh;margin:0 0 10px}
+#rcpt{display:none;width:72mm;margin:0 auto;font-family:monospace;white-space:pre;color:#000;background:#fff}
+.rc .c,.rc .T,.rc .G,.rc .N{text-align:center}.rc .T,.rc .N,.rc .B{font-weight:bold}.rc .T{font-size:1.5em}.rc .G{font-weight:bold;font-size:2em;white-space:pre-wrap}.pv img{width:100%;max-width:420px;display:block;margin:auto}.pv{background:#fff;color:#000;font:11px/1.35 monospace;white-space:pre;padding:12px;overflow-x:auto;border:1px solid var(--bd);border-radius:8px}
+@media print{:root{padding:0}body::before{display:none}body>*:not(#rcpt){display:none!important}#rcpt{display:block}@page{size:80mm auto;margin:0}}
+</style></head><body>
+<div id="top"><header><span class="brand"><img id="brand-logo" src="logo.png" alt="Hotel Iyengar's logo"><b id="hn"></b></span><span id="bk"></span></header><nav id="nav"></nav></div>
+<div id="warn" hidden>⚠ Storage is not available in this browser — bills will NOT be saved. Open the link in Chrome (not private mode).</div>
+<main id="main"></main>
+<div id="rcpt" class="rc"></div>
+<div id="modal" hidden onclick="if(event.target===this)this.hidden=true"><div class="card" style="width:min(440px,100%)"><pre id="mp"></pre><button class="b" onclick="$('#modal').hidden=true">Close</button></div></div>
+<div id="pm" hidden><div class="card" id="pc" style="width:min(320px,100%)"></div></div>
+<div id="toast" hidden></div>
+<script src="cloud-config.js"></script><script src="register-sw.js"></script>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=(n,l=2)=>String(n).padStart(l,'0'),dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>dstr(new Date());
+const inr=n=>'₹'+(+n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const S={products:[],expenses:[],salary:[],bills:[],settings:{}};
+const DEF={name:"HOTEL IYENGAR'S\nVEG CAFE",addr:'POOSARI CHENNIMALAI STREET-1\nNEAR NIRMALADEVI SKIN DOCTOR\nSURAMPATTY, ERODE',phone:'CELL: 9842978900',tax:'',ttl:'CUSTOMER BILL',foot:'THANK YOU!\nVISIT AGAIN!',bp:'HI-',m:'browser',lb:''};
+const TABS=['Bill','History','Products','Expenses','Salary','Reports','Settings'];
+const viewerMode=new URLSearchParams(location.search).get('mode')==='viewer';
+let cloudBusy=false,cloudTimer=null,lastCloudAt=0,tab=viewerMode?'Reports':'Bill',cat='All',cart=[],direct=false,damt='',busy=false,idb,tt,bdev,bch,rdate=today(),rmonth=today().slice(0,7),ldate=today(),lq='',edate=today(),counted='',armed=null,pay='CASH',disc='',editing=null,owner=true,lastAct=Date.now(),fails=0,until=0,pendTab='Reports',bq='';
+const live=b=>b.status!=='CANCELLED',ok=x=>!x.v,pact=p=>p.active!==false,sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2800)};
+/* ---------- storage (IndexedDB, on this tablet) ---------- */
+let cloudApplying=false,cloudDirty=false,cloudMessage='Cloud connection ready';
+const dbop=(st,m,f)=>new Promise(r=>{try{if(!idb)return r();const t=idb.transaction(st,m),q=f(t.objectStore(st));t.oncomplete=()=>{r(m==='readonly'?q.result:true);if(m!=='readonly'&&!cloudApplying)scheduleCloudSync()};t.onerror=t.onabort=()=>r()}catch(x){r()}});
+const saveKV=k=>dbop('kv','readwrite',o=>o.put(S[k],k)).then(v=>{if(!v)$('#warn').hidden=false;return v});
+/* ---------- reports maths ---------- */
+const agg=p=>{const s=S.bills.filter(b=>live(b)&&b.date.startsWith(p)),ex=sum(S.expenses.filter(x=>ok(x)&&x.date.startsWith(p)),x=>x.amt),sa=sum(S.salary.filter(x=>ok(x)&&x.date.startsWith(p)),x=>x.amt),st=sum(s,b=>b.total);return{n:s.length,st,ex,sa,bal:st-ex-sa,up:sum(s.filter(b=>b.pay==='UPI'),b=>b.total)}};
+const grp=(a,p)=>{const m={};a.filter(x=>ok(x)&&x.date.startsWith(p)).forEach(x=>m[x.name]=(m[x.name]||0)+(+x.amt||0));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const sumT=A=>`<table><tr><td>Sales (${A.n} bills)<td class="r">${inr(A.st)}</tr><tr><td><small>of which UPI</small><td class="r"><small>${inr(A.up)}</small></tr><tr><td>Expenses<td class="r">${inr(A.ex)}</tr><tr><td>Salary<td class="r">${inr(A.sa)}</tr><tr><th>Balance<th class="r">${inr(A.bal)}</tr></table>`;
+const cmp=()=>{const el=$('#df');if(!el)return;const A=agg(rdate),d=(+counted)-(A.st-A.up);el.textContent=counted===''?'—':(d>=0?'+':'−')+inr(Math.abs(d))};
+/* ---------- receipt ---------- */
+const RP=()=>({tc:true,cur:'₹',time:true,pay:true,cut:true,top:0,feed:3,...(S.settings.rp||{})});
+const FF='Arial,Helvetica,"Noto Sans","Noto Sans Tamil",sans-serif';
+const logoImage=new Image();logoImage.src='logo.png';
+const dmy=b=>b.date.split('-').reverse().join('-'),t12=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);return pad(h%12||12)+':'+pad(m)+' '+(h<12?'AM':'PM')};
+const pn=b=>/^\d+$/.test(String(b.no))?(S.settings.bp??'HI-')+b.no:String(b.no);
+const tcase=n=>String(n).toLowerCase().replace(/(^|[^a-z0-9'])([a-z])/g,(m,a,c)=>a+c.toUpperCase());
+function rcv(b,dup){const s=S.settings,r=RP(),n58=s.pw==='58',W=n58?384:576,M=n58?16:28,X=W-M,QX=n58?170:309,PX=n58?262:411,TF=n58?18:20,c=document.createElement('canvas');c.width=W;c.height=3000;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,3000);g.fillStyle='#000';g.textBaseline='top';
+ let y=10+(+r.top||0)*30;if(logoImage.complete&&logoImage.naturalWidth){const lw=Math.round(W*.42),lh=Math.round(lw*logoImage.height/logoImage.width);g.drawImage(logoImage,(W-lw)/2,y,lw,lh);y+=lh+8}const F=(z,bd)=>{g.font=(bd?'bold ':'')+z+'px '+FF},T=(t,x,z,bd,al)=>{F(z,bd);g.textAlign=al||'left';g.fillText(t,x,y)},C=(t,z,bd,adv)=>{T(t,W/2,z,bd,'center');y+=adv},L=()=>{g.fillRect(M,y,X-M,2);y+=2};
+ String(s.name||'').split('\n').forEach((t,i)=>C(t.trim(),i?22:28,1,i?30:38));
+ String(s.addr||'').split('\n').forEach(t=>t.trim()&&C(t.trim(),16,0,28));
+ if(s.phone)C(s.phone,16,0,28);if(s.tax)C(s.tax,15,0,26);
+ y+=12;L();y+=14;if(s.ttl)C(s.ttl,23,1,24);y+=14;L();y+=12;
+ if(!live(b))C('** CANCELLED **',22,1,32);if(dup)C('** DUPLICATE COPY **',20,1,30);
+ [['Bill No',pn(b)],['Date',dmy(b)],...(r.time&&b.time?[['Time',t12(b.time)]]:[])].forEach(([k,v])=>{T(k,M,20);T(':',M+66,20);T(v,M+80,20);y+=30});
+ y+=8;L();y+=10;
+ const cu=r.cur||'₹',f2=n=>(+n).toFixed(2);
+ if(b.type==='ITEMS'){T('ITEM',M,TF,1);T('QTY',QX,TF,1,'right');T('RATE',PX,TF,1,'right');T('AMOUNT',X,TF,1,'right');y+=36;L();y+=10;
+  b.items.forEach(i=>{const nm=r.tc?tcase(i.name):String(i.name);F(TF,0);const ch=[];let cr='';for(const w of nm.split(' ')){const t=cr?cr+' '+w:w;if(g.measureText(t).width>QX-M-(n58?34:72)&&cr){ch.push(cr);cr=w}else cr=t}ch.push(cr);
+   T(ch[0],M,TF);T(String(i.q),QX,TF,0,'right');T(cu+f2(i.p),PX,TF,0,'right');T(cu+f2(i.t),X,TF,0,'right');y+=30;ch.slice(1).forEach(t=>{T(t,M,TF);y+=26})});
+  y+=6;L();y+=10}
+ const rows=[];if(b.type==='ITEMS')rows.push(['TOTAL ITEMS',String(sum(b.items,i=>i.q))]);if(b.disc>0)rows.push(['SUB TOTAL',cu+f2(+b.total+ +b.disc)],['DISCOUNT','-'+cu+f2(b.disc)]);rows.push(['TOTAL AMOUNT',cu+f2(b.total)]);if(r.pay)rows.push(['PAYMENT MODE',String(b.pay||'CASH').toUpperCase()]);
+ F(20,1);const cx=M+Math.max(...rows.map(x=>g.measureText(x[0]).width))+12;
+ rows.forEach(([k,v])=>{T(k,M,20,1);T(':',cx,20,1);T(v,cx+16,20,1);y+=33});
+ y+=4;L();y+=12;
+ String(s.foot||'').split('\n').forEach((t,i)=>t.trim()&&C(t.trim(),i?20:23,1,i?28:30));
+ y+=26;const o=document.createElement('canvas');o.width=W;o.height=y;const og=o.getContext('2d');og.fillStyle='#fff';og.fillRect(0,0,W,y);og.drawImage(c,0,0);return o}
+function rcode(b,dup){const c=rcv(b,dup),W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,wb=W/8,o=[27,64],r=RP();
+ for(let y0=0;y0<H;y0+=200){const h=Math.min(200,H-y0);o.push(29,118,48,0,wb&255,wb>>8,h&255,h>>8);
+  for(let y=y0;y<y0+h;y++)for(let x=0;x<wb;x++){let v=0;for(let k=0;k<8;k++){const i=(y*W+x*8+k)*4;if(d[i]*.3+d[i+1]*.59+d[i+2]*.11<150)v|=128>>k}o.push(v)}}
+ o.push(27,100,+r.feed||0);if(r.cut)o.push(29,86,66,0);return new Uint8Array(o)}
+async function doPrint(b,dup){try{await logoImage.decode()}catch(x){}const m=S.settings.m;let u;
+ if(m!=='browser'){try{u=rcode(b,dup)}catch(x){return toast('Could not draw the receipt')}}
+ if(m==='bt'){await btSend(u);return}
+ if(m==='rawbt'){let bs='';for(let i=0;i<u.length;i+=8192)bs+=String.fromCharCode.apply(null,u.subarray(i,i+8192));location.href='rawbt:base64,'+btoa(bs);return}
+ const r=$('#rcpt');r.style.width=S.settings.pw==='58'?'48mm':'72mm';r.innerHTML='<img style="width:100%;display:block" src="'+rcv(b,dup).toDataURL()+'">';const im=r.firstChild,go2=()=>setTimeout(()=>window.print(),80);im.complete?go2():(im.onload=go2)}
+async function btLink(){const g=await bdev.gatt.connect();bch=null;for(const s of await g.getPrimaryServices()){for(const c of await s.getCharacteristics())if(c.properties.write||c.properties.writeWithoutResponse){bch=c;break}if(bch)break}if(!bch)throw Error('No writable channel found. This printer may be classic Bluetooth — use the RawBT method')}
+async function btConnect(){try{bdev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[0x18f0,0xff00,'e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455']});await btLink();toast('Connected: '+(bdev.name||'printer'))}catch(x){toast('Direct Bluetooth: '+(x.message||'not available here'))}}
+async function btSend(u){try{if(!bdev)throw Error('Printer not connected — press Connect in Settings');if(!bdev.gatt.connected||!bch)await btLink();for(let i=0;i<u.length;i+=100){const c=u.slice(i,i+100);await(bch.properties.writeWithoutResponse?bch.writeValueWithoutResponse(c):bch.writeValue(c));await new Promise(r=>setTimeout(r,12))}return true}catch(x){toast('Print failed: '+(x.message||x));return false}}
+const testBill=()=>({no:'TEST',date:today(),time:new Date().toTimeString().slice(0,5),type:'ITEMS',items:[{name:'Test item',q:2,p:15,t:30}],total:30,status:'COMPLETED'});
+/* ---------- billing ---------- */
+function add(id,d=1){let c=cart.find(x=>x.id===id);if(!c){if(d<0)return;const p=S.products.find(x=>x.id===id);c={id,name:p.name,p:+p.price,q:0};cart.push(c)}c.q+=d;if(c.q<=0)cart=cart.filter(x=>x!==c);render()}
+const crow=c=>`<div class="row sp"><span>${e(c.name)}</span><span class="row"><button class="b b2" onclick="add('${c.id}',-1)">−</button><input type="number" inputmode="numeric" min="0" value="${c.q}" style="width:58px;text-align:center" onchange="setQ('${c.id}',+this.value)"><button class="b b2" onclick="add('${c.id}')">+</button><span style="min-width:72px;text-align:right">${inr(c.q*c.p)}</span></span></div>`;
+function addCustom(){const n=$('#cn').value.trim(),q=+$('#cq').value,p=+$('#cp').value;if(!n||!(q>0)||!(p>0))return toast('Enter item name, quantity and price');cart.push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n,p,q,custom:true});render();setTimeout(()=>{const i=$('#cn');if(i)i.focus()},50)}
+async function saveBill(pr){if(busy)return;busy=true;try{
+ const ua=direct&&!cart.length,it=ua?[]:cart.map(c=>({pid:c.custom?'':c.id,name:c.name,q:c.q,p:c.p,t:Math.round(c.q*c.p*100)/100})),sub=sum(it,l=>l.t),dc=ua?0:Math.min(dsc(),sub),total=ua?+damt:Math.round((sub-dc)*100)/100;
+ if(!(total>0))return toast('Add items or enter an amount first');
+ const d=today(),n=S.bills.filter(b=>b.date===d&&b.type!=='OLD').length+1,b={id:d+'-'+pad(n,3),no:pad(n,3),date:d,time:new Date().toTimeString().slice(0,5),type:ua?'DIRECT':'ITEMS',pay,items:it,disc:dc,total,status:'COMPLETED',ts:Date.now()};
+ if(!await dbop('bills','readwrite',o=>o.add(b)))return toast('⚠ Bill NOT saved — storage problem');
+ S.bills.push(b);if(editing){const o=S.bills.find(x=>x.id===editing);if(o){o.status='CANCELLED';o.cts=Date.now();o.edited=true;dbop('bills','readwrite',q=>q.put(o))}editing=null}cart=[];damt='';disc='';pay='CASH';render();toast(pn(b)+' saved · '+inr(total));if(pr)await doPrint(b)}finally{busy=false}}
+function cancelBill(id){if(armed!==id){armed=id;render();setTimeout(()=>{if(armed===id){armed=null;render()}},4000);return}
+ const b=S.bills.find(x=>x.id===id);b.status='CANCELLED';b.cts=Date.now();armed=null;dbop('bills','readwrite',o=>o.put(b));render();toast('Bill cancelled — not counted in sales')}
+const viewBill=id=>{$('#mp').innerHTML='<img style="width:100%;background:#fff" src="'+rcv(S.bills.find(x=>x.id===id)).toDataURL()+'">';$('#modal').hidden=false};
+const printBill=id=>doPrint(S.bills.find(x=>x.id===id),1);
+/* ---------- products / ledgers ---------- */
+function addProd(){const n=$('#pn').value.trim(),p=+$('#pp').value;if(!n||!(p>0))return toast('Enter name and price');S.products.push({id:'P'+Date.now().toString(36),name:n,cat:$('#pc').value.trim()||'General',price:p,active:true});saveKV('products');render()}
+function upd(id,k,v){const p=S.products.find(x=>x.id===id);p[k]=v;saveKV('products');if(k==='active')render()}
+function addL(k){const n=$('#ln').value.trim(),a=+$('#la').value;if(!n||!(a>0))return toast('Enter name and amount');S[k].push({id:k[0]+Date.now().toString(36),date:edate,name:n,note:$('#lo').value.trim(),amt:a});saveKV(k);render()}
+function voidL(k,id){const x=S[k].find(y=>y.id===id);x.v=!x.v;saveKV(k);render()}
+const set=(k,v)=>{S.settings[k]=k==='w'?(+v||48):v;saveKV('settings');render()};
+/* ---------- backup / restore / import ---------- */
+function downloadFile(filename,data,mime){try{const blob=data instanceof Blob?data:new Blob([data],{type:mime||'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);return true}catch(err){toast('Download failed: '+(err.message||'browser error'));return false}}
+async function backup(){const data=JSON.stringify({v:1,at:new Date().toISOString(),bills:S.bills,products:S.products,expenses:S.expenses,salary:S.salary,settings:S.settings},null,2);if(downloadFile('iyengar-backup-'+today()+'.json',data,'application/json')){S.settings.lb=today();saveKV('settings');render();toast('Backup download started')}}
+async function restore(f){if(!f)return;try{const j=JSON.parse(await f.text());let n=0;const ids=new Set(S.bills.map(b=>b.id));
+ for(const b of j.bills||[])if(!ids.has(b.id)&&await dbop('bills','readwrite',o=>o.add(b))){S.bills.push(b);n++}
+ for(const k of['products','expenses','salary']){const s=new Set(S[k].map(x=>x.id));for(const x of j[k]||[])if(!s.has(x.id)){S[k].push(x);n++}saveKV(k)}
+ render();toast('Restored '+n+' new records (existing ones kept)')}catch(x){toast('Not a valid backup file')}}
+const h=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))|0;return(x>>>0).toString(36)};
+const pd=s=>{s=String(s).trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);return m?m[3]+'-'+pad(m[2])+'-'+pad(m[1]):null};
+async function imp(){const k=$('#ik').value,seen={};let n=0,dup=0,bad=0;
+ for(const raw of $('#it').value.split('\n')){const ln=raw.trim();if(!ln)continue;const p=ln.includes('\t')?ln.split('\t'):ln.split(','),d=pd(p[0]),a=parseFloat(String(p[p.length-1]).replace(/[^0-9.]/g,''));
+  if(!d||!(a>0)){bad++;continue}
+  const key=h(d+'|'+(k==='sales'?'':(p[1]||'').trim())+'|'+a);seen[key]=(seen[key]||0)+1;const id='OLD'+k[0]+key+'-'+seen[key];
+  if(k==='sales'){const b={id,no:'OLD',date:d,time:'',type:'OLD',items:[],total:a,status:'COMPLETED',ts:Date.now()};if(S.bills.some(x=>x.id===id)){dup++;continue}if(await dbop('bills','readwrite',o=>o.add(b))){S.bills.push(b);n++}}
+  else{if(S[k].some(x=>x.id===id)){dup++;continue}S[k].push({id,date:d,name:(p[1]||'Other').trim(),note:p.slice(2,-1).join(',').trim(),amt:a});n++}}
+ if(k!=='sales')await saveKV(k);render();toast(n+' added, '+dup+' already present, '+bad+' skipped')}
+/* ---------- spreadsheet export / import ---------- */
+const loadX=()=>window.XLSX?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const ser=(d,t)=>{const[y,m,k]=d.split('-').map(Number),[hh,mi]=(t||'0:0').split(':').map(Number);return Date.UTC(y,m-1,k)/864e5+25569+((hh||0)*60+(mi||0))/1440};
+const oldRec=async(k,d,name,note,a,seen)=>{const key=h(d+'|'+(k==='sales'?'':name)+'|'+a),sk=k+key;seen[sk]=(seen[sk]||0)+1;const id='OLD'+k[0]+key+'-'+seen[sk];
+ if(k==='sales'){if(S.bills.some(x=>x.id===id))return 0;const b={id,no:'OLD',date:d,time:'',type:'OLD',items:[],total:a,status:'COMPLETED',ts:Date.parse(d)||Date.now()};if(!await dbop('bills','readwrite',o=>o.add(b)))return 0;S.bills.push(b);return 1}
+ if(S[k].some(x=>x.id===id))return 0;S[k].push({id,date:d,name:name||'Other',note:note||'',amt:a});return 1};
+async function xport(){try{await loadX()}catch(x){return toast('Connect to the internet once to prepare the spreadsheet')}
+ const D=d=>({t:'n',v:ser(d),z:'d/m/yyyy'}),Fm=(f,z)=>({t:'n',f,z}),pr=b=>b.pay||'CASH',byd=a=>[...a].sort((x,y)=>x.date.localeCompare(y.date)||(x.ts||0)-(y.ts||0)),
+ bl=byd(S.bills.filter(live)),real=byd(S.bills.filter(b=>b.type!=='OLD')),ex=byd(S.expenses.filter(ok)),sa=byd(S.salary.filter(ok)),
+ ds=[...bl,...ex,...sa].map(x=>x.date).sort(),first=ds[0]||today(),m0=first.slice(0,8)+'01',nd=Math.max(366,Math.round((Date.parse(today())-Date.parse(first))/864e5)+31);
+ const sm=(sh,a,H)=>{const m={};a.forEach(x=>m[x.name]=(m[x.name]||0)+(+x.amt||0));const g=Object.entries(m).sort((p,q)=>q[1]-p[1]),e=g.length+1;
+  return[H,...g.map(([k],i)=>[i+1,k,Fm(`SUMIFS(${sh}!$D:$D,${sh}!$C:$C,B${i+2},${sh}!$B:$B,">="&MONTHLY_REPORT!$B$2,${sh}!$B:$B,"<"&EDATE(MONTHLY_REPORT!$B$2,1))`),Fm(`SUMIF(${sh}!$C:$C,B${i+2},${sh}!$D:$D)`)]),['','TOTAL',Fm(`SUM(C1:C${e})`),Fm(`SUM(D1:D${e})`)]]};
+ const dr=[['REPORT_ID','REPORT_DATE','TOTAL_SALES','TOTAL_EXPENSES','TOTAL_SALARY','BALANCE','UPI_SALES','CASH_SALES','CASH_COUNTED','CASH_DIFFERENCE'],
+  ['SELECTED_DAY',Fm('TODAY()','d/m/yyyy'),Fm('SUMIF(SALES!B:B,B2,SALES!C:C)'),Fm('SUMIF(EXPENSES!B:B,B2,EXPENSES!D:D)'),Fm('SUMIF(SALARY!B:B,B2,SALARY!D:D)'),Fm('C2-D2-E2'),Fm('SUMIFS(SALES!C:C,SALES!B:B,B2,SALES!E:E,"UPI")'),Fm('C2-G2'),null,Fm('IF(I2="","",I2-H2)')],
+  ['Type any date in B2 to see that day. Type the cash you counted in I2 to compare it with CASH_SALES (a quick check only).'],[],['DATE','SALES','EXPENSES','SALARY','BALANCE']];
+ for(let i=0;i<nd;i++){const r=6+i;dr.push([i?Fm(`A${r-1}+1`,'d/m/yyyy'):D(first),Fm(`SUMIF(SALES!$B:$B,A${r},SALES!$C:$C)`),Fm(`SUMIF(EXPENSES!$B:$B,A${r},EXPENSES!$D:$D)`),Fm(`SUMIF(SALARY!$B:$B,A${r},SALARY!$D:$D)`),Fm(`B${r}-C${r}-D${r}`)])}
+ const mr=[['REPORT_ID','REPORT_MONTH','TOTAL_SALES','TOTAL_EXPENSES','TOTAL_SALARY','BALANCE','UPI_SALES','CASH_SALES'],
+  ['SELECTED_MONTH',Fm('EOMONTH(TODAY(),-1)+1','mmm yyyy'),Fm('SUMIFS(SALES!C:C,SALES!B:B,">="&B2,SALES!B:B,"<"&EDATE(B2,1))'),Fm('SUMIFS(EXPENSES!D:D,EXPENSES!B:B,">="&B2,EXPENSES!B:B,"<"&EDATE(B2,1))'),Fm('SUMIFS(SALARY!D:D,SALARY!B:B,">="&B2,SALARY!B:B,"<"&EDATE(B2,1))'),Fm('C2-D2-E2'),Fm('SUMIFS(SALES!C:C,SALES!B:B,">="&B2,SALES!B:B,"<"&EDATE(B2,1),SALES!E:E,"UPI")'),Fm('C2-G2')],['Type the 1st of any month in B2 to see that month.']];
+ const mh=[['REPORT_ID','REPORT_MONTH','TOTAL_SALES','TOTAL_EXPENSES','TOTAL_SALARY','MONTHLY_BALANCE'],['CURRENT',Fm('MONTHLY_REPORT!B2','mmm yyyy'),...['C','D','E','F'].map(c=>Fm('MONTHLY_REPORT!'+c+'2'))],[],['MONTH','SALES','EXPENSES','SALARY','BALANCE']];
+ for(let i=0;i<36;i++){const r=5+i,g=(s,c)=>Fm(`SUMIFS(${s}!${c}:${c},${s}!B:B,">="&A${r},${s}!B:B,"<"&EDATE(A${r},1))`);mh.push([i?Fm(`EDATE(A${r-1},1)`,'mmm yyyy'):{t:'n',v:ser(m0),z:'mmm yyyy'},g('SALES','C'),g('EXPENSES','D'),g('SALARY','D'),Fm(`B${r}-C${r}-D${r}`)])}
+ const db=[['ID','REPORT_DATE','TOTAL SALES','TOTAL EXPENSES','TOTAL SALARY','BALANCE',"TODAY's SALES","TODAY's EXPENSES","TODAY's SALARY","TODAY's BALANCE",'MONTH SALES','MONTH EXPENSES','MONTH SALARY','MONTH BALANCE','BILLS_NOT_IN_SALES (should be 0)','BILL_TOTAL_DIFF (should be 0)'],
+  [1,Fm('TODAY()','d/m/yyyy'),Fm('SUM(SALES!C:C)'),Fm('SUM(EXPENSES!D:D)'),Fm('SUM(SALARY!D:D)'),Fm('C2-D2-E2'),Fm('SUMIF(SALES!B:B,TODAY(),SALES!C:C)'),Fm('SUMIF(EXPENSES!B:B,TODAY(),EXPENSES!D:D)'),Fm('SUMIF(SALARY!B:B,TODAY(),SALARY!D:D)'),Fm('G2-H2-I2'),...['C','D','E','F'].map(c=>Fm('MONTHLY_REPORT!'+c+'2')),Fm('SUMPRODUCT((BILLS!G2:G5000="PAID")*(COUNTIF(SALES!D:D,BILLS!A2:A5000)=0))'),Fm('SUMIF(BILLS!G:G,"PAID",BILLS!F:F)-SUMIF(SALES!D:D,"?*",SALES!C:C)')]];
+ const SH=[['DASHBOARD',db,[6,13,...Array(14).fill(15)]],['DAILY_REPORT',dr,[16,14,14,16,14,12,12,12,14,16]],['MONTHLY_REPORT',mr,[16,14,14,16,14,12,12,12]],['MONTHLY SUMMARY',mh,[16,14,14,16,14,16]],
+  ['EXPENSE SUMMARY',sm('EXPENSES',ex,['NO','EXPENSES','MONTH_TOTAL','TOTAL AMOUNT PAID']),[6,30,16,20]],['SALARY SUMMARY',sm('SALARY',sa,['NO','NAME','MONTH_PAID','PAID_AMOUNT']),[6,30,16,20]],
+  ['SALES',[['S_no','DATE','AMOUNT','BILL_ID','PAYMENT_MODE'],...bl.map((b,i)=>[i+1,D(b.date),b.total,b.type==='OLD'?null:b.id,b.type==='OLD'?null:pr(b)])],[8,12,12,28,16]],
+  ['BILLS',[['BILL_ID','BILL_NUMBER','BILL_DATE','BILL_TYPE','PAYMENT_MODE','TOTAL','STATUS','DISCOUNT'],...real.map(b=>[b.id,b.no,{t:'n',v:ser(b.date,b.time),z:'d/m/yyyy hh:mm:ss'},b.type,pr(b),b.total,live(b)?'PAID':'CANCELLED',b.disc||0])],[28,16,20,12,14,10,12,10]],
+  ['BILL_ITEMS',[['B_ITEM_NO','BILL_ID','PRODUCT_ID','ITEM_NAME','QUANTITY','UNIT_PRICE','TOTAL_AMOUNT'],...real.flatMap(b=>(b.items||[]).map((i,k)=>[b.id+'-'+(k+1),b.id,i.pid||'',i.name,i.q,i.p,i.t]))],[28,28,12,28,10,12,14]],
+  ['EXPENSES',[['S_no','DATE','CATEGORY','AMOUNT','NOTE','APP_ID'],...ex.map((x,i)=>[i+1,D(x.date),x.name,x.amt,x.note||null,x.id])],[8,12,28,12,24,24]],
+  ['SALARY',[['S_no','DATE','NAME','AMOUNT','NOTE','APP_ID'],...sa.map((x,i)=>[i+1,D(x.date),x.name,x.amt,x.note||null,x.id])],[8,12,20,12,24,24]]];
+ try{const wb=XLSX.utils.book_new();SH.forEach(([n,a,w])=>{const ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=w.map(c=>({wch:c}));XLSX.utils.book_append_sheet(wb,ws,n)});
+  const bytes=XLSX.write(wb,{type:'array',bookType:'xlsx'});if(downloadFile('IYENGAR_HOTEL_'+today()+'.xlsx',bytes,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'))toast('Spreadsheet download started')}catch(x){toast('Spreadsheet not saved ('+(x.code||'error')+')')}}
+async function loadXlsx(f){if(!f)return;try{await loadX()}catch(x){return toast('Connect to the internet once to read the spreadsheet')}
+ try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),R=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{raw:true,defval:''}):[],
+  dd=v=>typeof v==='number'?new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10):pd(v),tm=v=>typeof v==='number'?new Date(Math.round((v-25569)*864e5)).toISOString().slice(11,16):'',
+  am=v=>parseFloat(String(v).replace(/[^0-9.]/g,''))||0,st=v=>String(v??'').trim();
+  let n=0,dup=0;const seen={};
+  const prs=R('PRODUCTS').filter(r=>st(r.PRODUCT_NAME));
+  if(prs.length){S.products=S.products.filter(p=>!/^P\d$/.test(p.id));const ids=new Set(S.products.map(p=>p.id));
+   prs.forEach(r=>{const id=st(r.PRODUCT_ID)||'P_'+h(st(r.PRODUCT_NAME)),pr=am(r.PRICE);if(ids.has(id)){dup++;return}ids.add(id);S.products.push({id,name:st(r.PRODUCT_NAME),cat:st(r.CATEGORY)||'General',price:pr,active:st(r.ACTIVE).toUpperCase()==='NO'?false:pr>0});n++});await saveKV('products')}
+  const bi={};R('BILL_ITEMS').forEach(r=>(bi[st(r.BILL_ID)]=bi[st(r.BILL_ID)]||[]).push({pid:st(r.PRODUCT_ID),name:st(r.ITEM_NAME),q:+r.QUANTITY||0,p:+r.UNIT_PRICE||0,t:+r.TOTAL_AMOUNT||0}));
+  const bids=new Set(S.bills.map(b=>b.id));
+  for(const r of R('BILLS')){const id=st(r.BILL_ID),v=r.BILL_DATE,d=dd(v),t=+r.TOTAL;if(!id||!d||!(t>0))continue;if(bids.has(id)){dup++;continue}
+   const b={id,no:st(r.BILL_NUMBER)||id,date:d,time:tm(v),type:st(r.BILL_TYPE)||(bi[id]?'ITEMS':'DIRECT'),pay:st(r.PAYMENT_MODE).toUpperCase()||'CASH',items:bi[id]||[],disc:+r.DISCOUNT||0,total:t,status:/CANCEL/i.test(st(r.STATUS))?'CANCELLED':'COMPLETED',ts:Date.parse(d+'T'+(tm(v)||'00:00'))||Date.now()};
+   if(await dbop('bills','readwrite',o=>o.add(b))){S.bills.push(b);bids.add(id);n++}}
+  for(const r of R('SALES')){const d=dd(r.DATE),a=am(r.AMOUNT),bid=st(r.BILL_ID);if(!d||!(a>0)||(bid&&bids.has(bid)))continue;(await oldRec('sales',d,'','',a,seen))?n++:dup++}
+  for(const k of['expenses','salary'])for(const r of R(k.toUpperCase())){const d=dd(r.DATE),a=am(r.AMOUNT),nm=st(r.CATEGORY||r.NAME),nt=st(r.NOTE),aid=st(r.APP_ID);if(!d||!(a>0))continue;
+   if(aid){if(S[k].some(x=>x.id===aid))dup++;else{S[k].push({id:aid,date:d,name:nm||'Other',note:nt,amt:a});n++}}else(await oldRec(k,d,nm,nt,a,seen))?n++:dup++}
+  await saveKV('expenses');await saveKV('salary');render();toast(n+' added, '+dup+' already in the app')}catch(x){toast('Could not read this spreadsheet')}}
+/* ---------- owner PIN, edit, delete, charts ---------- */
+const hp=async p=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('iy:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){return'h'+h('iy:'+p)}};
+const dsc=()=>owner?Math.max(+disc||0,0):0,upTot=()=>{const t=$('#tt');if(t)t.textContent=inr(Math.max(0,sum(cart,c=>c.q*c.p)-dsc()))};
+function askPin(t){pendTab=t||'Reports';$('#pc').innerHTML=`<h3>Owner PIN</h3><input id="pi" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" style="width:100%;font-size:22px;text-align:center"><div class="row" style="margin-top:10px"><button class="b" onclick="tryPin()">Unlock</button><button class="b b2" onclick="$('#pm').hidden=true">Cancel</button></div><p><small><a href="#" onclick="forgot();return false">Forgot PIN?</a></small></p>`;$('#pm').hidden=false;setTimeout(()=>{const i=$('#pi');if(i)i.focus()},60)}
+async function tryPin(){if(Date.now()<until)return toast('Too many tries — wait a minute');
+ if(await hp($('#pi').value)===S.settings.pin){owner=true;fails=0;lastAct=Date.now();$('#pm').hidden=true;tab=pendTab;render()}else{$('#pi').value='';if(++fails>=5){fails=0;until=Date.now()+6e4}toast('Wrong PIN')}}
+const lock=()=>{owner=false;tab='Bill';render()};
+function forgot(){$('#pc').innerHTML=`<h3>Reset PIN</h3><input id="rc" inputmode="numeric" placeholder="Recovery code" style="width:100%"><input id="np" type="password" inputmode="numeric" maxlength="8" placeholder="New PIN (4–8 digits)" style="width:100%;margin-top:8px"><div class="row" style="margin-top:10px"><button class="b" onclick="resetPin()">Reset PIN</button><button class="b b2" onclick="$('#pm').hidden=true">Cancel</button></div>`}
+async function resetPin(){if(Date.now()<until)return toast('Too many tries — wait a minute');if(await hp($('#rc').value.trim())!==S.settings.rc){if(++fails>=5){fails=0;until=Date.now()+6e4}return toast('Wrong recovery code')}await newPin($('#np').value)}
+async function newPin(v){v=String(v).trim();if(!/^\d{4,8}$/.test(v))return toast('PIN must be 4 to 8 digits');
+ const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1e8).padStart(8,'0');S.settings.pin=await hp(v);S.settings.rc=await hp(code);await saveKV('settings');owner=true;lastAct=Date.now();
+ $('#pc').innerHTML=`<h3>Write this down</h3><p>Recovery code:<br><b style="font-size:26px;letter-spacing:2px">${code}</b></p><small>Shown only once. You need it if you forget the PIN.</small><p><button class="b" onclick="$('#pm').hidden=true;render()">I have written it down</button></p>`;$('#pm').hidden=false;render()}
+['pointerdown','keydown','input'].forEach(ev=>addEventListener(ev,()=>lastAct=Date.now(),true));
+setInterval(()=>{if(owner&&S.settings.pin&&Date.now()-lastAct>3e5){owner=false;render()}},15000);
+const reprintLast=()=>{const b=[...S.bills].filter(x=>live(x)&&x.type!=='OLD').sort((x,y)=>(y.ts||0)-(x.ts||0))[0];b?doPrint(b,1):toast('No bill yet')};
+function editBill(id){const b=S.bills.find(x=>x.id===id);if(!b)return;editing=id;direct=b.type==='DIRECT';damt=direct?String(b.total):'';cart=(b.items||[]).map((i,k)=>({id:i.pid||'x'+k,name:i.name,p:+i.p,q:+i.q}));disc=b.disc?String(b.disc):'';pay=b.pay||'CASH';tab='Bill';render()}
+function delProd(id){if(armed!==id){armed=id;render();setTimeout(()=>{if(armed===id){armed=null;render()}},4000);return}armed=null;S.products=S.products.filter(p=>p.id!==id);saveKV('products');render()}
+async function wipe(w){const k='w'+w;if(armed!==k){armed=k;render();setTimeout(()=>{if(armed===k){armed=null;render()}},4000);return}armed=null;
+ S.products=[];await saveKV('products');
+ if(w==='a'){S.expenses=[];S.salary=[];S.bills=[];await saveKV('expenses');await saveKV('salary');await dbop('bills','readwrite',o=>o.clear())}
+ render();toast(w==='a'?'All data erased':'All products removed')}
+const bars=r=>{const mx=Math.max(1,...r.map(x=>x[1]));return r.map(([n,v])=>`<div class="row" style="flex-wrap:nowrap;margin:3px 0"><span style="width:92px;font-size:12px;overflow:hidden;white-space:nowrap">${e(n)}</span><div style="flex:1;background:var(--ac2);border-radius:4px"><div style="width:${(v/mx*100).toFixed(1)}%;background:var(--ac);height:14px;border-radius:4px"></div></div><small style="width:72px;text-align:right">${inr(v)}</small></div>`).join('')};
+const dayBars=()=>{const ds=[...new Set(S.bills.filter(b=>live(b)&&b.date.startsWith(rmonth)).map(b=>b.date))].sort();return bars(ds.map(d=>[d.slice(8)+'/'+d.slice(5,7),agg(d).st]))||'<small>No sales this month.</small>'};
+const catBars=()=>bars(grp(S.expenses,rmonth))||'<small>No expenses this month.</small>';
+const bestT=()=>{const m={};S.bills.filter(b=>live(b)&&b.date.startsWith(rmonth)).forEach(b=>(b.items||[]).forEach(i=>{const x=m[i.name]=m[i.name]||{q:0,t:0};x.q+=i.q;x.t+=i.t}));const r=Object.entries(m).sort((a,b)=>b[1].q-a[1].q).slice(0,15);return'<table><tr><th>Item<th class="r">Qty<th class="r">Amount</tr>'+(r.map(([n,x])=>`<tr><td>${e(n)}<td class="r">${x.q}<td class="r">${inr(x.t)}</tr>`).join('')||'<tr><td colspan="3">No item bills yet</tr>')+'</table>'};
+const sampleBill=()=>({no:'001',date:today(),time:'11:23',type:'ITEMS',pay:'CASH',status:'COMPLETED',total:111,items:[{name:'IDLY',q:2,p:18,t:36},{name:'DOSA',q:1,p:25,t:25},{name:'COFFEE',q:2,p:25,t:50}]});
+const pgHTML=()=>{const ps=S.products.filter(p=>pact(p)&&(cat==='All'||(p.cat||'General')===cat)&&(!bq||String(p.name).toLowerCase().includes(bq.toLowerCase())));return ps.map(p=>`<button class="p" onclick="add('${p.id}')"><b>${e(p.name)}</b><br>${inr(p.price)}</button>`).join('')||(S.products.length?'<p>No items found.</p>':'<p>No products yet — add them in the Products tab.</p>')};
+function setQ(id,v){const c=cart.find(x=>x.id===id);if(!c)return;c.q=Math.max(0,Math.floor(v)||0);if(!c.q)cart=cart.filter(x=>x!==c);render()}
+const rp=(k,v)=>{S.settings.rp={...RP(),[k]:v};saveKV('settings');render()};
+const rsel=(k,o)=>`<select onchange="rp('${k}',this.value)">${o.map(([v,l])=>`<option value="${v}" ${RP()[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
+const rchk=(k,l)=>`<label class="row"><input type="checkbox" ${RP()[k]?'checked':''} onchange="rp('${k}',this.checked)"> ${l}</label>`;
+const rnum=(k,l)=>`<label class="row">${l} <input type="number" min="0" max="10" value="${RP()[k]}" style="width:80px" onchange="rp('${k}',Math.min(10,Math.max(0,+this.value||0)))"></label>`;
+/* ---------- cloud sync (Google Sheets via Apps Script) ---------- */
+const cloudTokenKey=()=>viewerMode?'iyengar_view_token':'iyengar_owner_token';
+const cloudConfig=()=>({url:String(window.IYENGAR_CLOUD_URL||'').trim(),token:localStorage.getItem(cloudTokenKey())||''});
+const cloudReady=()=>{const c=cloudConfig();return !!(c.url&&c.token)};
+function cloudStatus(msg){cloudMessage=msg;const el=document.getElementById('cloud-status');if(el)el.textContent=msg}
+function configureCloudToken(){const label=viewerMode?'READ-ONLY token from Apps Script':'OWNER WRITE token from Apps Script';const value=prompt('Paste your '+label+'. This is saved only on this device, not in GitHub.');if(value&&value.trim()){localStorage.setItem(cloudTokenKey(),value.trim());toast('Cloud access token saved on this device. Reloading…');setTimeout(()=>location.reload(),500)}else if(value!==null)toast('Token was empty; not saved')}
+function ensureCloudToken(){if(!window.IYENGAR_CLOUD_URL)return false;if(!localStorage.getItem(cloudTokenKey()))configureCloudToken();return !!localStorage.getItem(cloudTokenKey())}
+function cloudState(){return {bills:S.bills,products:S.products,expenses:S.expenses,salary:S.salary,settings:S.settings,updatedAt:Date.now()}}
+function scheduleCloudSync(){if(viewerMode||!cloudReady())return;cloudDirty=true;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudPush(),1600)}
+function cloudPull(apply=true){return new Promise(resolve=>{if(!cloudReady()){resolve(null);return}const c=cloudConfig(),cb='iyCloudCb'+Date.now()+Math.floor(Math.random()*1000);let done=false;const script=document.createElement('script');const finish=v=>{if(done)return;done=true;try{delete window[cb]}catch(e){}script.remove();resolve(v)};window[cb]=async payload=>{try{if(!payload||!payload.state||payload.error) return finish(null);if(apply)await applyCloudState(payload.state);finish(payload.state)}catch(e){finish(null)}};script.onerror=()=>finish(null);script.src=c.url+'?action=pull&token='+encodeURIComponent(c.token)+'&callback='+cb+'&_='+Date.now();document.head.appendChild(script);setTimeout(()=>finish(null),15000)})}
+async function applyCloudState(st){cloudApplying=true;try{S.bills=Array.isArray(st.bills)?st.bills:[];S.products=Array.isArray(st.products)?st.products:[];S.expenses=Array.isArray(st.expenses)?st.expenses:[];S.salary=Array.isArray(st.salary)?st.salary:[];S.settings={...DEF,...(st.settings||{})};await dbop('bills','readwrite',o=>{o.clear();S.bills.forEach(x=>o.put(x))});for(const k of ['products','expenses','salary','settings'])await dbop('kv','readwrite',o=>o.put(S[k],k));}finally{cloudApplying=false}}
+async function cloudPush(){if(viewerMode||!cloudReady()||cloudBusy||!cloudDirty)return;cloudBusy=true;cloudDirty=false;const snapshot=cloudState();cloudStatus('Syncing…');try{const c=cloudConfig();await fetch(c.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:c.token,state:snapshot})});const check=await cloudPull(false);if(check&&Number(check.updatedAt)>=Number(snapshot.updatedAt)){lastCloudAt=Date.now();cloudStatus('Synced · '+new Date().toLocaleTimeString())}else{cloudDirty=true;cloudStatus('Sync not verified · retrying');} }catch(err){cloudDirty=true;cloudStatus('Sync pending · check internet')}finally{cloudBusy=false;if(cloudDirty){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudPush(),3000)}}}
+async function initialCloudLoad(){if(!cloudReady())return false;const remote=await cloudPull(false);if(!remote){cloudStatus('Cloud login failed · check token and URL');return false}const hasRemote=Number(remote.updatedAt)>0||['bills','products','expenses','salary'].some(k=>Array.isArray(remote[k])&&remote[k].length)||Object.keys(remote.settings||{}).length>0;if(hasRemote){await applyCloudState(remote);cloudStatus('Cloud data loaded');return true}const hasLocal=S.bills.length||S.products.length||S.expenses.length||S.salary.length;if(hasLocal){cloudDirty=true;await cloudPush()}else{await applyCloudState(remote);cloudStatus('Cloud ready · no records yet')}return true}
+setInterval(()=>{if(!cloudReady())return;if(viewerMode){cloudPull(true).then(st=>{if(st&&tab==='Reports'){render();cloudStatus('Updated · '+new Date().toLocaleTimeString())}})}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&viewerMode&&cloudReady())cloudPull(true).then(st=>{if(st&&tab==='Reports')render()})});
+/* ---------- screens ---------- */
+const V={
+Bill(){const cats=['All',...new Set(S.products.filter(pact).map(p=>p.cat||'General'))],ps=S.products.filter(p=>pact(p)&&(cat==='All'||(p.cat||'General')===cat)),tot=sum(cart,c=>c.q*c.p);
+ return `<div class="g2"><div><input placeholder="Search item" value="${e(bq)}" oninput="bq=this.value;$('#pg').innerHTML=pgHTML()" style="width:100%;margin-bottom:8px"><div class="row" style="margin-bottom:8px">${cats.map(c=>`<button class="b ${c===cat?'':'b2'}" data-c="${e(c)}" onclick="cat=this.dataset.c;render()">${e(c)}</button>`).join('')}</div>
+<div class="pg" id="pg">${pgHTML()}</div></div>
+<div class="card bR">${editing?`<div class="row sp"><b>Editing bill #${e((S.bills.find(x=>x.id===editing)||{}).no)} — saving replaces it</b><button class="b b2" onclick="editing=null;cart=[];disc='';damt='';render()">Stop editing</button></div>`:''}<div class="row"><button class="b ${direct?'b2':''}" onclick="direct=false;render()">Items</button><button class="b ${direct?'':'b2'}" onclick="direct=true;render()">Direct amount</button></div>
+${direct?`<div class="row" style="margin:8px 0"><input id="cn" placeholder="Item name" style="flex:1 1 130px;min-width:0"><input id="cq" type="number" inputmode="decimal" min="0" placeholder="Qty" value="1" style="width:68px"><input id="cp" type="number" inputmode="decimal" min="0" placeholder="Price ₹" style="width:92px"><button class="b" onclick="addCustom()">Add item</button></div>`:''}<div style="margin:8px 0">${cart.map(crow).join('')||(direct?'':'<small>Tap items to add them to the bill.</small>')}</div>${direct&&!cart.length?`<p>Or type only the final bill amount (₹)</p><input id="damt" type="number" inputmode="decimal" value="${e(damt)}" oninput="damt=this.value" style="width:100%;font-size:26px">`:`${owner?`<div class="row sp"><span>Discount ₹</span><input type="number" inputmode="decimal" value="${e(disc)}" oninput="disc=this.value;upTot()" style="width:110px"></div>`:''}<h2 class="row sp">Total <span id="tt">${inr(Math.max(0,tot-dsc()))}</span></h2>`}
+<div class="row" style="margin-top:10px"><button class="b ${pay==='CASH'?'':'b2'}" onclick="pay='CASH';render()">Cash</button><button class="b ${pay==='UPI'?'':'b2'}" onclick="pay='UPI';render()">UPI</button></div><div class="row" style="margin-top:10px"><button class="b" onclick="saveBill(true)">Save &amp; Print</button><button class="b b2" onclick="saveBill(false)">Save only</button><button class="b b2" onclick="cart=[];damt='';disc='';editing=null;render()">Clear</button><button class="b b2" onclick="reprintLast()">Reprint last bill</button></div></div></div>`},
+History(){const a=S.bills.filter(b=>(!ldate||b.date===ldate)&&(!lq||(b.date+' '+b.no+' '+b.total).toLowerCase().includes(lq.toLowerCase()))).sort((x,y)=>y.date.localeCompare(x.date)||y.ts-x.ts).slice(0,150);
+ return `<div class="card"><div class="row"><input type="date" value="${ldate}" onchange="ldate=this.value;render()"><button class="b b2" onclick="ldate='';render()">All dates</button><input placeholder="Search bill no. or amount" value="${e(lq)}" onchange="lq=this.value;render()"></div></div>
+<div class="card wrap"><table><tr><th>Bill<th>Date<th class="r">Amount<th></tr>${a.map(b=>`<tr style="${live(b)?'':'opacity:.5'}"><td>${b.no==='OLD'?'Old sale':pn(b)+(b.type==='DIRECT'?' (direct)':'')+(b.pay==='UPI'?' · UPI':'')+(live(b)?'':' · CANCELLED')}<td>${b.date.slice(8)}/${b.date.slice(5,7)} ${b.time||''}<td class="r">${inr(b.total)}<td class="row">${b.no==='OLD'?'':`<button class="b b2" onclick="viewBill('${b.id}')">View</button><button class="b b2" onclick="printBill('${b.id}')">Print</button>`}${live(b)&&b.no!=='OLD'?`<button class="b b2" onclick="editBill('${b.id}')">Edit</button>`:''}${live(b)?`<button class="b ${armed===b.id?'bd':'b2'}" onclick="cancelBill('${b.id}')">${armed===b.id?'Tap again to confirm':'Cancel bill'}</button>`:''}</tr>`).join('')||'<tr><td colspan="4">No bills found.</tr>'}</table></div>`},
+Products(){const cs=[...new Set(S.products.map(p=>p.cat||'General'))];
+ return `<div class="card"><h3>Add product</h3><div class="row"><input id="pn" placeholder="Product name"><input id="pc" list="cl" placeholder="Category"><input id="pp" type="number" inputmode="decimal" placeholder="Price ₹" style="width:110px"><button class="b" onclick="addProd()">Add</button></div><datalist id="cl">${cs.map(c=>`<option value="${e(c)}">`).join('')}</datalist></div>
+<div class="card wrap"><table><tr><th>Name<th>Category<th>Price ₹<th>Active<th></tr>${S.products.map(p=>`<tr><td><input value="${e(p.name)}" onchange="upd('${p.id}','name',this.value)"><td><input value="${e(p.cat)}" list="cl" onchange="upd('${p.id}','cat',this.value)"><td><input type="number" inputmode="decimal" value="${p.price}" style="width:90px" onchange="upd('${p.id}','price',+this.value)"><td><input type="checkbox" ${pact(p)?'checked':''} onchange="upd('${p.id}','active',this.checked)"><td><button class="b ${armed===p.id?'bd':'b2'}" onclick="delProd('${p.id}')">${armed===p.id?'Sure?':'✕'}</button></tr>`).join('')}</table><small>Changing a price never changes old bills. ✕ removes a product; bills already made keep their item names.</small></div>`},
+Ledger(k){const L=k==='expenses'?'Category':'Employee',a=S[k].filter(x=>x.date===edate),ns=[...new Set(S[k].map(x=>x.name))];
+ return `<div class="card"><div class="row"><input type="date" value="${edate}" onchange="edate=this.value||today();render()"><input id="ln" list="ll" placeholder="${L}"><input id="lo" placeholder="Note (optional)"><input id="la" type="number" inputmode="decimal" placeholder="Amount ₹" style="width:120px"><button class="b" onclick="addL('${k}')">Add</button></div><datalist id="ll">${ns.map(n=>`<option value="${e(n)}">`).join('')}</datalist></div>
+<div class="card wrap"><table><tr><th>${L}<th>Note<th class="r">Amount<th></tr>${a.map(x=>`<tr style="${x.v?'opacity:.45;text-decoration:line-through':''}"><td>${e(x.name)}<td>${e(x.note)}<td class="r">${inr(x.amt)}<td><button class="b b2" onclick="voidL('${k}','${x.id}')">${x.v?'Restore':'Void'}</button></tr>`).join('')}<tr><th colspan="2">Total for the day<th class="r">${inr(sum(a.filter(ok),x=>x.amt))}<th></tr></table></div>`},
+Expenses(){return V.Ledger('expenses')},Salary(){return V.Ledger('salary')},
+Reports(){const D=agg(rdate),M=agg(rmonth),ds=[...new Set([...S.bills.filter(live).map(b=>b.date),...S.expenses.filter(ok).map(x=>x.date),...S.salary.filter(ok).map(x=>x.date)])].filter(d=>d.startsWith(rmonth)).sort(),
+ g=(a,t)=>`<h4>${t}</h4><table>${grp(a,rmonth).map(([n,v])=>`<tr><td>${e(n)}<td class="r">${inr(v)}</tr>`).join('')||'<tr><td>No entries</tr>'}</table>`;
+ return `<div class="card"><h3>Daily report</h3><input type="date" value="${rdate}" onchange="rdate=this.value||today();render()">${sumT(D)}<div class="row" style="margin-top:8px">Cash counted ₹ <input type="number" inputmode="decimal" value="${e(counted)}" oninput="counted=this.value;cmp()" style="width:130px"> Difference: <b id="df"></b></div><small>Counted cash minus cash sales (sales − UPI). A quick check only; nothing is stored.</small></div>
+<div class="card"><h3>Monthly report</h3><input type="month" value="${rmonth}" onchange="rmonth=this.value||today().slice(0,7);render()">${sumT(M)}</div>
+<div class="card wrap"><h3>Day by day (selected month)</h3><table><tr><th>Date<th class="r">Sales<th class="r">Expenses<th class="r">Salary<th class="r">Balance</tr>${ds.map(d=>{const A=agg(d);return `<tr><td>${d.slice(8)}/${d.slice(5,7)}<td class="r">${inr(A.st)}<td class="r">${inr(A.ex)}<td class="r">${inr(A.sa)}<td class="r">${inr(A.bal)}</tr>`}).join('')}</table></div>
+<div class="card"><h3>Sales by day (selected month)</h3>${dayBars()}</div><div class="g2"><div class="card"><h3>Expenses chart</h3>${catBars()}</div><div class="card wrap"><h3>Best sellers</h3>${bestT()}</div></div>
+<div class="g2"><div class="card">${g(S.expenses,'Expenses by category')}</div><div class="card">${g(S.salary,'Salary by employee')}</div></div>`},
+Settings(){const s=S.settings;
+ return `<div class="card"><h3>Owner PIN</h3><small>${s.pin?'PIN is set: staff can only use the Bill screen.':'No PIN yet, so anyone can open every screen. Set one now.'}</small><div class="row" style="margin-top:8px"><input id="pn2" type="password" inputmode="numeric" maxlength="8" placeholder="${s.pin?'New PIN':'PIN'} (4–8 digits)"><button class="b" onclick="newPin($('#pn2').value)">${s.pin?'Change PIN':'Set PIN'}</button>${s.pin?'<button class="b b2" onclick="lock()">Lock now</button>':''}</div></div>
+<div class="card"><h3>Receipt preview</h3><div class="pv"><img src="${rcv(sampleBill()).toDataURL()}"></div><div class="row" style="margin-top:10px"><button class="b" onclick="doPrint(sampleBill())">Print this sample</button><button class="b b2" onclick="S.settings.rp=null;saveKV('settings');render()">Reset style</button></div></div>
+<div class="card"><h3>Receipt options</h3>${rchk('time','Show time')}${rchk('pay','Show payment mode')}${rchk('tc','Item names in Title Case (Idly, not IDLY)')}${rchk('cut','Cut paper after printing')}<p>Rupee symbol<br>${rsel('cur',[['₹','₹ symbol'],['Rs.','Rs.']])}</p>${rnum('top','Blank lines at top')}${rnum('feed','Blank lines at the end')}</div>
+<div class="card"><h3>Receipt text</h3>${[['name','Shop name (first line prints biggest)'],['addr','Address lines (one per line)'],['phone','Phone line'],['tax','FSSAI no. / GSTIN line (optional)'],['ttl','Bill heading'],['foot','Thank-you lines (one per line)'],['bp','Bill number prefix (e.g. HI-)']].map(([k,l])=>`<p><label>${l}<br>${(k==='name'||k==='addr'||k==='foot')?`<textarea rows="3" onchange="set('${k}',this.value)" style="width:100%">${e(s[k])}</textarea>`:`<input value="${e(s[k])}" onchange="set('${k}',this.value)" style="width:100%">`}</label></p>`).join('')}<small>Tamil letters and the ₹ symbol print correctly because the bill is printed as a picture.</small></div>
+<div class="card"><h3>Printer</h3><select onchange="set('m',this.value)"><option value="browser" ${s.m==='browser'?'selected':''}>Browser print (Android print service)</option><option value="rawbt" ${s.m==='rawbt'?'selected':''}>RawBT app (Bluetooth / USB)</option><option value="bt" ${s.m==='bt'?'selected':''}>Direct Bluetooth (BLE printers only)</option></select>
+<p>Paper width<br><select onchange="set('pw',this.value)"><option value="80" ${s.pw!=='58'?'selected':''}>80 mm paper (full size)</option><option value="58" ${s.pw==='58'?'selected':''}>58 mm paper (small mobile printers)</option></select></p>
+<div class="row" style="margin:10px 0"><button class="b b2" onclick="btConnect()">Connect Bluetooth</button><button class="b" onclick="doPrint(sampleBill())">Test print</button></div><small>Test each method once and keep the one that prints correctly.</small></div>
+<div class="card"><h3>Cloud connection</h3><small>Cloud URL: ${window.IYENGAR_CLOUD_URL?'configured':'not configured yet'}. Your owner write token is stored only in this browser on this device, not in the public GitHub files.</small><p><button class="b b2" onclick="configureCloudToken()">Set / change owner cloud token</button> <button class="b b2" onclick="localStorage.removeItem('iyengar_owner_token');toast('Owner token cleared on this device')">Clear token</button></p></div>
+<div class="card"><h3>Spreadsheet</h3><p><small>The complete Iyengar workbook with live report formulas: DASHBOARD, DAILY_REPORT, MONTHLY_REPORT, MONTHLY SUMMARY, EXPENSE SUMMARY, SALARY SUMMARY, SALES, BILLS, BILL_ITEMS, EXPENSES and SALARY. Upload it to Google Drive and open it with Google Sheets. Each download is a fresh full copy; it needs internet while preparing. It is not a backup — keep using Download backup too.</small></p><button class="b" onclick="xport()">Download spreadsheet (.xlsx)</button></div>
+<div class="card"><h3>Backup</h3><p><small>Last backup: ${s.lb||'never'}. Back up at least once a week — data lives on this tablet only.</small></p><div class="row"><button class="b" onclick="backup()">Download backup</button><label class="b b2">Restore from backup<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label></div></div>
+<div class="card"><h3>Load from spreadsheet</h3><small>Choose your Iyengar spreadsheet (.xlsx). It reads BILLS, BILL_ITEMS, SALES, EXPENSES and SALARY. Anything already in the app is skipped, so loading the same file twice is safe. Needs internet while reading.</small><p><label class="b">Choose spreadsheet<input type="file" accept=".xlsx" hidden onchange="loadXlsx(this.files[0])"></label></p></div>
+<div class="card"><h3>Or paste old rows</h3><small>Paste rows (copied from Google Sheets or typed). Column order — Sales: DATE, AMOUNT · Expenses: DATE, CATEGORY, NOTE, AMOUNT · Salary: DATE, EMPLOYEE, NOTE, AMOUNT. Dates as DD/MM/YYYY or YYYY-MM-DD. Pasting the same rows twice does not create duplicates.</small>
+<p><select id="ik"><option value="sales">Sales</option><option value="expenses">Expenses</option><option value="salary">Salary</option></select></p><textarea id="it" rows="6" style="width:100%" placeholder="01/11/2026	2450"></textarea><p><button class="b" onclick="imp()">Import</button></p></div>
+<div class="card"><h3>Start fresh</h3><small>Download a backup first. These cannot be undone.</small><div class="row" style="margin-top:8px"><button class="b ${armed==='wp'?'bd':'b2'}" onclick="wipe('p')">${armed==='wp'?'Tap again to remove':'Remove all products'}</button><button class="b ${armed==='wa'?'bd':'b2'}" onclick="wipe('a')">${armed==='wa'?'Tap again to ERASE':'Erase ALL data'}</button></div></div>`}};
+function go(t){if(viewerMode){tab='Reports';render();return}if(!(owner||t==='Bill'))return askPin(t);tab=t;render()}
+function render(){const s=S.settings;if(viewerMode)tab='Reports';else if(!owner&&tab!=='Bill')tab='Bill';$('#hn').textContent=(s.name||DEF.name).replace(/\n/g,' ');
+ const due=owner&&(!s.lb||(Date.now()-new Date(s.lb))>7*864e5);
+ $('#bk').innerHTML=(window.IYENGAR_CLOUD_URL?'<small id="cloud-status">'+e(cloudReady()?cloudMessage:'Cloud token required')+'</small> ':'')+(due?'<button class="b bd" onclick="go(\'Settings\')">Backup due</button> ':'')+(s.pin?(owner?'<button class="b b2" onclick="lock()">🔒 Lock</button>':'<button class="b b2" onclick="askPin()">🔓 Owner</button>'):'');
+ $('#nav').hidden=viewerMode||!owner;$('#nav').innerHTML=(viewerMode?['Reports']:TABS).map(t=>`<button class="${t===tab?'on':''}" onclick="go('${t}')">${t}</button>`).join('');
+ $('#main').innerHTML=V[tab]();if(tab==='Reports')cmp()}
+(async()=>{
+ try{await logoImage.decode()}catch(x){}
+ idb=await new Promise(r=>{try{const q=indexedDB.open('iyengar',1);q.onupgradeneeded=()=>{q.result.createObjectStore('bills',{keyPath:'id'});q.result.createObjectStore('kv')};q.onsuccess=()=>r(q.result);q.onerror=q.onblocked=()=>r(null)}catch(x){r(null)}});
+ if(!idb)$('#warn').hidden=false;
+ try{navigator.storage?.persist?.()}catch(x){}
+ S.bills=(await dbop('bills','readonly',o=>o.getAll()))||[];
+ for(const k of['products','expenses','salary','settings']){const v=await dbop('kv','readonly',o=>o.get(k));if(v)S[k]=v;}
+ S.settings={...DEF,...S.settings};if(S.settings.v!==2){const O={name:'HOTEL IYENGAR’S VEG CAFE',addr:'Erode, Tamil Nadu',foot:'Thank you! Visit again'};for(const k of['name','addr','foot','phone'])if(!S.settings[k]||S.settings[k]===O[k])S.settings[k]=DEF[k];S.settings.v=2;saveKV('settings')}if(window.IYENGAR_CLOUD_URL)ensureCloudToken();await initialCloudLoad();owner=viewerMode?false:!S.settings.pin;render()})();
+</script></body></html>
